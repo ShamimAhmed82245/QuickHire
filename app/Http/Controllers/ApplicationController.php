@@ -11,7 +11,7 @@ class ApplicationController extends Controller
     {
         try{
             $validated = $request->validate([
-                'job_id' => 'required|exists:jobs,id',
+                'job_id' => 'required|exists:job_posts,id',
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|max:255',
                 'resume' => 'required|file|mimes:pdf,doc,docx|max:2048'
@@ -28,7 +28,13 @@ class ApplicationController extends Controller
             $validated['resume'] = $path;
         }
 
-        $application = Application::create($validated);
+        $application = Application::create([
+            "job_id" => $validated['job_id'],
+            "name" => $validated['name'],
+            "email" => $validated['email'],
+            "resume_link" => $validated['resume'],
+            "cover_note" => $request->input('cover_note', '')
+        ]);
 
         return response()->json([
             'message' => 'Application submitted successfully',
