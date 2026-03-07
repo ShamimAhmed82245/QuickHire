@@ -5,87 +5,106 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Job;
 use App\Models\User;
-use App\Http\Requests\StoreJobRequest;
 
 class JobController extends Controller
 {
+
     private function authenticate(Request $request)
     {
         $token = $request->bearerToken();
-        \Log::info('Token received: '.$token);
 
-        // if (!$token) {
-        //     return null;
-        // }
+        if (!$token) {
+            return null;
+        }
 
         $hashedToken = hash('sha256', $token);
-        $user = User::where('api_token', $hashedToken)->where('role','admin')->first();
-        \Log::info('User found: '.($user ? $user->email : 'none'));
-        return $user;
+
+        return User::where('api_token', $hashedToken)
+            ->where('role', 'admin')
+            ->first();
     }
 
+    // Get all jobs
     public function index()
     {
-        return response()->json(Job::all());
+        $jobs = Job::with('categories')->latest()->get();
+
+        return response()->json([
+            'status' => true,
+            'data' => $jobs
+        ]);
     }
 
+    // Get single job
     public function show($id)
     {
-        $job = Job::findOrFail($id);
-        return response()->json($job);
+        $job = Job::with('categories')->findOrFail($id);
+
+        return response()->json([
+            'status' => true,
+            'data' => $job
+        ]);
     }
 
+    // Create job
     public function store(Request $request)
     {
-
         $user = $this->authenticate($request);
 
         if (!$user) {
             return response()->json([
-                'message' => 'Unauthorized',
-                'user' => $user
+                'status' => false,
+                'message' => 'Unauthorized'
             ], 401);
         }
-        try{
-            $validated=$request->validate([
-                'title' => 'required|string|max:255',
-                'company' => 'required|string|max:255',
-                'location' => 'required|string|max:255',
-                'category' => 'required|string|max:255',
-                'description' => 'required|string'
-            ]);
-        }catch(\Exception $e){
-            return response()->json([
-                'statuus' => false,
-                'message' => 'Validation error: '.$e->getMessage()
-            ], 401);
-        }
-        
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'company' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
+            'description' => 'required|string',
+            'is_featured' => 'boolean',
+            'categories' => 'required|array',
+            'categories.*' => 'exists:categories,id'
+        ]);
 
         $job = Job::create([
             'title' => $validated['title'],
             'company' => $validated['company'],
             'location' => $validated['location'],
-            'category' => $validated['category'],
-            'description' => $validated['description']
+            'description' => $validated['description'],
+            'is_featured' => $validated['is_featured'] ?? false
         ]);
-        return response()->json($job, 201);
+
+        // attach categories
+        $job->categories()->attach($validated['categories']);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'Job created successfully',
+            'data' => $job->load('categories')
+        ], 201);
     }
 
+    // Delete job
     public function destroy(Request $request, $id)
     {
         $user = $this->authenticate($request);
 
         if (!$user) {
             return response()->json([
+                'status' => false,
                 'message' => 'Unauthorized'
             ], 401);
         }
 
         $job = Job::findOrFail($id);
+
+        $job->categories()->detach();
         $job->delete();
 
         return response()->json([
+            'status' => true,
             'message' => 'Job deleted successfully'
         ]);
     }

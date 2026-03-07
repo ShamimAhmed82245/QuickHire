@@ -15,11 +15,17 @@ class Job extends Model
         'company',
         'location',
         'category',
-        'description'
+        'description',
+        'is_featured'
     ];
 
     public function applications()
     {
         return $this->hasMany(Application::class);
+    }
+
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'category_job_post', 'job_post_id', 'category_id');
     }
 }
