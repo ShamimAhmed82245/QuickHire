@@ -1,0 +1,354 @@
+{
+  "info": {
+    "_postman_id": "2520c157-4097-4edc-9e88-28a49223bf77",
+    "name": "QuickHire",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33211094"
+  },
+  "item": [
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"admin@email.com\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/login",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer lc8cWglCm8GhswFaBjQs49DknSfYaksXgUJFPCnsFzwb1tIMDsgcHykqLIiI",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Full Stack Developer\",\r\n  \"company\": \"NextGen Software\",\r\n  \"location\": \"Dhaka, Bangladesh\",\r\n  \"description\": \"Develop full stack web applications using React, Laravel, and REST APIs.\",\r\n  \"is_featured\": true,\r\n  \"categories\": [2]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/jobs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "jobs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Jobs",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer kX3Eflh0cIihYLF1rMUV5rYLhjh7Oygybqioi2NViqSmkXpacpCK2rXoPA6h",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/jobs",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "jobs"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Job",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer kX3Eflh0cIihYLF1rMUV5rYLhjh7Oygybqioi2NViqSmkXpacpCK2rXoPA6h",
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/jobs/1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "jobs",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Job",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer Gfyyrv7J6r5AMH1vV0ajwKrNX2HJtDjMGLTuMEZtxAfN4nPJMZ6YOAuOSGQ3",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/jobs/5",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "jobs",
+            "5"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Application Submit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "type": "text",
+              "key": "job_id",
+              "value": "2"
+            },
+            {
+              "type": "text",
+              "key": "name",
+              "value": "Shamim Ahmed"
+            },
+            {
+              "type": "text",
+              "key": "email",
+              "value": "shamim@example.com"
+            },
+            {
+              "type": "file",
+              "key": "resume",
+              "src": "/C:/Users/HP/Downloads/JNU_A_UNIT_PAYMENT_SLIP.pdf"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/applications",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "applications"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://127.0.0.1:8000/api/applications \\\r\n  -H \"Authorization: Bearer YOUR_TOKEN\" \\\r\n  -F \"job_id=1\" \\\r\n  -F \"name=Shamim Ahmed\" \\\r\n  -F \"email=shamim@example.com\" \\\r\n  -F \"resume=@C:/path/to/resume.pdf\""
+      },
+      "response": []
+    },
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Business\"\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/categories",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "categories"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://127.0.0.1:8000/api/applications \\\r\n  -H \"Authorization: Bearer YOUR_TOKEN\" \\\r\n  -F \"job_id=1\" \\\r\n  -F \"name=Shamim Ahmed\" \\\r\n  -F \"email=shamim@example.com\" \\\r\n  -F \"resume=@C:/path/to/resume.pdf\""
+      },
+      "response": []
+    },
+    {
+      "name": "Get Category",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer YOUR_TOKEN"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/categories",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "categories"
+          ]
+        },
+        "description": "Generated from cURL: curl -X POST http://127.0.0.1:8000/api/applications \\\r\n  -H \"Authorization: Bearer YOUR_TOKEN\" \\\r\n  -F \"job_id=1\" \\\r\n  -F \"name=Shamim Ahmed\" \\\r\n  -F \"email=shamim@example.com\" \\\r\n  -F \"resume=@C:/path/to/resume.pdf\""
+      },
+      "response": []
+    }
+  ]
+}
